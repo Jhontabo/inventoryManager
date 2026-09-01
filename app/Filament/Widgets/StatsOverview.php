@@ -23,6 +23,8 @@ class StatsOverview extends BaseWidget
 
     protected static ?int $sort = 1;
 
+    protected string|int|array $columnSpan = 'full';
+
     public static function canView(): bool
     {
         $user = auth()->user();

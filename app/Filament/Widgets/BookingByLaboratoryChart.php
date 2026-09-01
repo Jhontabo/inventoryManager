@@ -27,6 +27,8 @@ class BookingByLaboratoryChart extends ChartWidget
 
     protected static ?int $sort = 3;
 
+    protected string|int|array $columnSpan = 'full';
+
     public ?int $laboratoryId = null;
 
     protected function getData(): array

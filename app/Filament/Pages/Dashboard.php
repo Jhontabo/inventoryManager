@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Filament\Widgets\BookingByLaboratoryChart;
 use App\Filament\Widgets\BookingStatusDonutChart;
+use App\Filament\Widgets\LabOccupationStatsWidget;
 use App\Filament\Widgets\LoanStatsWidget;
 use App\Filament\Widgets\PendingLoansWidget;
 use App\Filament\Widgets\StatsOverview;
@@ -23,11 +24,11 @@ class Dashboard extends BaseDashboard
 
         $widgets = [
             StatsOverview::class,
-            BookingStatusDonutChart::class,
-            WeeklyBookingsApexChart::class,
         ];
 
         if ($user->hasAnyRole(['ADMIN', 'COORDINADOR'])) {
+            $widgets[] = LabOccupationStatsWidget::class;
+            $widgets[] = BookingStatusDonutChart::class;
             $widgets[] = BookingByLaboratoryChart::class;
         }
 
@@ -35,6 +36,8 @@ class Dashboard extends BaseDashboard
             $widgets[] = LoanStatsWidget::class;
             $widgets[] = PendingLoansWidget::class;
         }
+
+        $widgets[] = WeeklyBookingsApexChart::class;
 
         return $widgets;
     }
