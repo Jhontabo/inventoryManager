@@ -9,3 +9,10 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+
+# Exclude compiled/vendored assets from GitHub language stats
+public/assets/** linguist-vendored
+public/js/** linguist-vendored
+public/css/** linguist-vendored
+public/vendor/** linguist-vendored
+.phpstorm.meta.php linguist-generated
